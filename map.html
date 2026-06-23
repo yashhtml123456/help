@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="a">click</button> 
+    <br><br>
+    <br>
+    <br>
+    <div>
+
+    </div>
+    <div id="x"></div>
+</body>
+<script>
+    let x = document.getElementById("a");
+    x.addEventListener(
+        "click",
+        () => {
+            navigator.geolocation.watchPosition(
+                (position) => {
+                    let x = position.coords.latitude;
+                    let y = position.coords.longitude;
+                    let z = position.coords.accuracy;
+                    let d = position.coords.speed;
+                    let s = position.coords.heading;
+                    let n = document.getElementById("x");
+                    console.log(x);
+                    console.log(y);
+                    console.log(z);
+                    console.log(d);
+
+                    n.innerHTML = `langitude:${x} <br> latitude:${y} <br> accuracy:${z} <br> speed:${d} <br> heading:${s}`;
+                },
+                () => {
+                                       let n = document.getElementById("x");
+                                       n.innerText = "error";
+
+                },
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 0,
+                    timeout: 10000
+                }
+            )
+        }
+
+    )
+
+</script>
+
+</html>
